@@ -1,9 +1,12 @@
 """Local 10 Hz replay API. The simulator and retrospective labels stay outside core."""
 import asyncio
 import json
+from pathlib import Path
 from threading import Lock
 
 from fastapi import FastAPI, HTTPException, Query, Response, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import Field, ValidationError, model_validator
 
 from backend import __version__
@@ -228,3 +231,34 @@ def export_audit(config: PresetAudit | CustomAudit | CaseAudit) -> Response:
         return audit_download(Replay(config.custom).stream(), "custom", config.custom.seed,
                               config.format, config.custom)
     return audit_download(Replay(config).stream(), config.preset, config.seed, config.format)
+
+
+def mount_frontend(application: FastAPI, directory: Path) -> None:
+    """Serve a built local UI after the API routes, when a frontend is present."""
+    directory = directory.resolve()
+    index = directory / "index.html"
+    if not index.is_file():
+        return
+
+    assets = directory / "assets"
+    if assets.is_dir():
+        application.mount("/assets", StaticFiles(directory=assets), name="frontend-assets")
+
+    @application.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    @application.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+    def frontend(path: str = ""):
+        # Never return an HTML page for an unknown API or websocket endpoint.
+        if path.split("/", 1)[0] in {"api", "ws", "assets"}:
+            raise HTTPException(status_code=404, detail="Not Found")
+        try:
+            candidate = (directory / path).resolve()
+        except (OSError, RuntimeError, ValueError):
+            raise HTTPException(status_code=404, detail="Not Found") from None
+        if not candidate.is_relative_to(directory):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(index)
+
+
+mount_frontend(app, Path(__file__).resolve().parents[1] / "frontend" / "dist")

@@ -183,16 +183,17 @@ Line-of-sight triggers on ideal geometric visibility. Presence-based triggers on
 
 ## 7. Demo and pitch links
 
+- Live Deployed Workbench (Render): [DEPLOYMENT PENDING]
 - [INSERT GOOGLE DRIVE DEMO VIDEO LINK]
 - [INSERT PITCH DECK LINK]
 
 ## 8. Team
 
-List one to four registered members. Combine responsibilities as needed and remove unused rows.
+**Team FusionX — C. V. Raman Global University, Bhubaneswar**
 
 | Member | Technical responsibilities |
 |---|---|
-| [Member 1 name] | Geometry, reachability and warning logic |
-| [Member 2 name] | Simulation, sensor emulation and API |
-| [Member 3 name] | Interactive console and visualisation |
-| [Member 4 name] | Benchmarking, verification and pilot design |
+| Ankit Dash | Team Lead, System Architecture, Safety Algorithms & Full-Stack Workbench |
+| Snehashree Panda | Edge Sensing, Fault Injection & Degraded-Mode Validation |
+| Akanksha Pattanaik | Benchmark Suite, Evidence Analysis & Pilot Planning |
+| Rakhsanda Tanweer | Reachable-Zone Geometry, Telemetry & Documentation |
