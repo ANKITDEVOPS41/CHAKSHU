@@ -1,0 +1,15 @@
+{
+  "site": "NH-16 Balugaon service-road crossing, Khordha, Odisha",
+  "provenance": "Synthetic PoC dimensions. No field survey supplied. Replace with verified site measurements before field use.",
+  "surveyed": false,
+  "coordinates": "metres, +x along approach, +y across road from near kerb. Boxes are xmin,ymin,xmax,ymax.",
+  "bounds": [-110.0, -6.0, 30.0, 10.0],
+  "road": [-105.0, 0.0, 25.0, 7.0],
+  "bus_bay": [-16.0, -1.0, -0.5, 2.6],
+  "bus": [-13.0, -1.0, -0.5, 2.5],
+  "kerb": [[-105.0, 0.0], [25.0, 0.0]],
+  "crossing": [-1.0, 0.0, 2.0, 7.0],
+  "entry": [-0.5, -2.0, 2.0, 2.5],
+  "mounts": {"approach": [-35.0, 8.0], "kerb": [-3.0, -2.0]},
+  "ranges": {"kerb": 10.0, "approach": 80.0}
+}
