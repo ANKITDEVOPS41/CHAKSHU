@@ -248,7 +248,7 @@ def mount_frontend(application: FastAPI, directory: Path) -> None:
     @application.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def frontend(path: str = ""):
         # Never return an HTML page for an unknown API or websocket endpoint.
-        if path.split("/", 1)[0] in {"api", "ws", "assets"}:
+        if "\0" in path or path.split("/", 1)[0] in {"api", "ws", "assets"}:
             raise HTTPException(status_code=404, detail="Not Found")
         try:
             candidate = (directory / path).resolve()

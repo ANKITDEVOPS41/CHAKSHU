@@ -94,7 +94,10 @@ export default function App() {
         </span>
         <span className={'connect ' + (health ? 'blue' : 'amber')}>
           <Radio size={15} />
-          {health ? 'Local · ' + health.processing_hz + ' Hz' : 'API offline'}
+            {health
+              ? (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) ? 'Local' : 'Hosted') +
+                ' · ' + health.processing_hz + ' Hz'
+              : 'API offline'}
         </span>
         <button
           className="iconbutton expand"

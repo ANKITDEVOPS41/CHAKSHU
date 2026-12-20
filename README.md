@@ -77,6 +77,20 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 Open the [console](http://127.0.0.1:5173/) and check [API health](http://127.0.0.1:8000/api/health). Expect `status` to be `ok`, `processing_hz` to be `10` and `offline_capable` to be `true`.
 
+The production build can also be served by FastAPI at `http://127.0.0.1:8000/`. The Render service uses the same single-service setup. Its browser interface requires an internet connection even though the simulation engine has no external API dependency. The offline-mode switch records a simulated fault setting and does not disconnect the browser or server.
+
+### Record the demo on Windows
+
+Start the local application first. With Chrome or Edge, FFmpeg and an English Windows SAPI voice installed, run these commands from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install playwright==1.66.1
+.\.venv\Scripts\python.exe -m playwright install ffmpeg
+.\.venv\Scripts\python.exe scripts\record_demo.py
+```
+
+The script saves silent and locally narrated MP4 files in `docs/videos/`. The videos are excluded from Git and the submission ZIP.
+
 ### Reproduce the checks
 
 From the root, activate the environment with `.\.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on Linux.
@@ -183,7 +197,7 @@ Line-of-sight triggers on ideal geometric visibility. Presence-based triggers on
 
 ## 7. Demo and pitch links
 
-- Live Deployed Workbench (Render): [DEPLOYMENT PENDING]
+- [Live Deployed Workbench (Render)](https://chakshu-road-safety.onrender.com/)
 - [INSERT GOOGLE DRIVE DEMO VIDEO LINK]
 - [INSERT PITCH DECK LINK]
 

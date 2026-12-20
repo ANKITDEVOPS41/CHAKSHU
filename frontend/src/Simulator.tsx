@@ -39,7 +39,7 @@ const switches = [
   ['kerb_sensor_dropped', 'Drop kerb sensor'],
   ['approach_sensor_dropped', 'Drop approach radar'],
   ['stale_packet_ms', 'Inject stale packets'],
-  ['offline_mode', 'Offline mode'],
+  ['offline_mode', 'Offline mode (simulated)'],
 ] as const
 const names = {
   road: 'Road geometry',
@@ -418,7 +418,7 @@ export default function Simulator({
             Custom scenario sandbox
           </button>
           <span className="local">
-            <CloudOff size={14} /> LOCAL ONLY · SYNTHETIC
+            <CloudOff size={14} /> OFFLINE-CAPABLE CORE · SYNTHETIC
           </span>
           <button aria-label="Collapse controls" onClick={() => tab(dock ? '' : 'faults')}>
             {dock ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
